@@ -191,7 +191,7 @@ L f_load(L t, L *e) {
 L incr_or_decr(L t, L *e, L d) {
     I a;
     L x, v, f, b, r;
-    T2(&t, e);
+    T3(&t, e, &d);
     a = 0;
     r = nil;
     while (!not(t)) {

@@ -47,7 +47,7 @@ apple2enh() {
 	DST=./apple2enh
 
 	TGT=apple2enh
-	EXT=sys
+	EXT=bin
 	OUT=upper
 
 	# Build the executable $L and move it to the destination

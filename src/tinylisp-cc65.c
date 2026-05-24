@@ -94,10 +94,10 @@ static char *s_t0  = "%s (%d)\n",
 L eval(L x, L e), Read(), parse();
 void print(L t);
 
-bool show_nil;
+static FILE *s_input;
+static bool s_print_nil = true;
 I hp = 0, sp = N, ATOM = 0x7FC, PRIM = 0x7FD, CONS = 0x7FE, CLOS = 0x7FF, NIL = 0xFFF;
 L *cell, nil, tru, err, env;
-static FILE *s_input;
 
 L box(I t, I i) { L x; T2(&t, &i); *(uint32_t*)&x = (uint32_t)t<<20|i; return x; }
 I ord(L x) { T1(&x); return *(uint32_t*)&x & 0xfffff; }
@@ -167,7 +167,7 @@ L f_print(L t, L *e) {
     }
     putchar(')');
     /* Hide the returning nil */
-    show_nil = false;
+    s_print_nil = false;
     return t;
 }
 L f_load(L t, L *e) {
@@ -336,7 +336,7 @@ void print(L x) {
     I t;
     T1(&x);
     t = T(x);
-    if (t == NIL) { if (show_nil) printf("()"); else show_nil = true; }
+    if (t == NIL) { if (s_print_nil) printf("()"); else s_print_nil = true; }
     else if (t == ATOM) printf("%s", A + ord(x));
     else if (t == PRIM) printf("<%s>", prim[ord(x)].s);
     else if (t == CONS) printlist(x);
@@ -358,11 +358,11 @@ int main() {
 #else
     cell = calloc(N, sizeof(L));
 #endif
+    if (!cell) abort();
     nil = box(NIL, 0);
     err = atom("ERR");
     tru = atom("#t");
     env = pair(tru, tru, nil);
-    show_nil = true;
     printf("tinylisp");
     for (i = 0; prim[i].s; ++i) {
         t = atom(prim[i].s);

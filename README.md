@@ -18,8 +18,7 @@ I didn’t realize until later that the “extras” in Robert van Engelen’s t
 
 One issue found during porting was that programs compiled with GNU `gcc` have their function arguments evaluated from left-to-right, whereas with `cc65` they are evaluated from right-to-left. Given the code has a lot of global variables, to be safe, the code was revised to ensure the same order of evaluation.
 
-The build process is complex, so if you want to try it out beforehand you can copy the program and sample Lisp files from my [Google Drive](
-https://drive.google.com/drive/folders/1QpG756L5m1HsCHO-QX4mNadew2sTPWxh?usp=sharing).
+The build process is complex, so if you want to try it out beforehand you can copy the program and sample Lisp files from my [Google Drive](https://drive.google.com/drive/folders/1QpG756L5m1HsCHO-QX4mNadew2sTPWxh?usp=sharing).
 
 ## Samples
 
@@ -65,7 +64,7 @@ bye!
 
 You’ll need [cc65](https://github.com/cc65/cc65), [FLT](https://github.com/Russell-S-Harper/FLT), and your preferred emulator (or actual hardware). Check the repositories if there are any other dependencies and be sure to adhere to the licensing terms to ensure proper usage and compliance.
 
-Edit the `«flt-repo»/flt/build-cc65` script to point `XCC` to where the ***cc65*** repo is located and run the script. The script will build a library for each target.
+Edit the `«flt-repo»/flt/build-cc65` script to point `XCC` to where the ***cc65*** repository is located and run the script. The script will build a library for each target.
 
 After the libraries are created, edit the `«tinylisp-cc65-repo»/src/build-cc65` script to point `XCC` and `FLT` to where the ***cc65*** and ***FLT*** repositories are located, and in the specific function for your target, edit `DST` to point to a destination of your choice. Run the script to create the Lisp interpreter. The script will copy the interpreter and Lisp files to the destination, then (usually) run the emulator.
 

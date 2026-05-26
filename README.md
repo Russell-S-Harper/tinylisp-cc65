@@ -50,8 +50,6 @@ factor
 1744> lpf
 1608> factor
 1522> factor-x
-1430> (factor 4101)
-(1367 3)
 1430> (factor 19695)
 (101 13 5 3)
 1430> (factor -49)
@@ -73,12 +71,12 @@ After the libraries are created, edit the `«tinylisp-cc65-repo»/src/build-cc65
 
 Current status for each target:
 
-   | Target    | Tested with Emulator                                   | Notes
-   |-----------|--------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-   | apple2enh | [AppleWin](https://github.com/AppleWin/AppleWin)       | Still under investigation. The main issue is outdated, incomplete, and sometimes contradictory documentation, especially regarding emulator, ProDOS, and file-transfer workflows.
-   | atari     | [atari800](https://atari800.github.io/)                | You’ll need to specify a device and number like `H1` to load, e.g. `(load 'h1:math)`, and because of the 8.3 filename format, for `CONSTANTS` use `(load 'h1:constnts)`.
-   | c64       | [vice-jz.x64](https://vice-emu.sourceforge.io)         | If you have `c1541` installed, the script will also create a `D64` image. You may need to set up a peripheral drive or a disk image in VICE. Once that is done, `LOAD "LISP.PRG",8` and `RUN`.
-   | cx16      | [x16emu](https://github.com/x16community/x16-emulator) | Straightforward integration and file handling during testing.
+| Target | Tested with Emulator | Notes |
+|---|---|---|
+| apple2enh | [AppleWin](https://github.com/AppleWin/AppleWin) | Port is currently **paused**. The system builds, but runtime behavior is inconsistent and has not yet been stabilized. Investigation showed a mix of constraints around cc65 configuration, ProDOS tooling, and Apple II file transfer workflows, combined with conflicting and incomplete documentation across emulator and tooling setups. This target will likely require a fresh revisit with a simplified toolchain and clean test environment. |
+| atari | [atari800](https://atari800.github.io/) | Working. You’ll need to specify a device and number like `H1` to load, e.g. `(load 'h1:math)`, and because of the 8.3 filename format, for `CONSTANTS` use `(load 'h1:constnts)`. |
+| c64 | [VICE x64](https://vice-emu.sourceforge.io) | Working. If you have `c1541` installed, the script will also create a `D64` image. You may need to set up a virtual drive or attach a disk image in VICE. Once configured, use `LOAD "LISP.PRG",8` and `RUN`. |
+| cx16 | [x16emu](https://github.com/x16community/x16-emulator) | Working. Straightforward integration and file handling during testing. |
 
 If you want to use a different emulator or actual hardware, ensure you revise the specific function for your target in `«tinylisp-cc65-repo»/src/build-cc65`.
 

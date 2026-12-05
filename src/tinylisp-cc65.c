@@ -11,7 +11,7 @@
  *
  *    - optional tracing for debugging purposes (compile with -DTRACE)
  *    - (print arg1 arg2 ...) print arguments
- *    - (load file) load and evaluate file.lisp, e.g. (load 'common) to load common.lisp
+ *    - (load 'file) load and evaluate file.lisp, e.g. (load 'common) to load common.lisp
  *    - (incr var1 var2 ...) increment variables, mutates in place
  *    - (decr var1 var2 ...) decrement variables, mutates in place
  *    - (while (condition) (code1) (code2) ...) non-recursive loop to run code

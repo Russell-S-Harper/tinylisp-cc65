@@ -103,7 +103,7 @@ c64() {
 
 	# Copy the sources to the destination
 	for F in *.LISP ; do cp $F $DST/$(xform $F) ; done
-	
+
 	# Create a D64 image if c1541 is available
 	cd $DST
 	if command -v c1541 >/dev/null ; then

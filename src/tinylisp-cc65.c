@@ -66,11 +66,11 @@
 
 static FILE *s_trace;
 
-static char *s_t0  = "%s (%d)\n", 
-            *s_t1  = "%s (%d): (x) %lx\n", 
-            *s_t1c = "%s (%d): (c) %c\n", 
-            *s_t1s = "%s (%d): (s) %s\n", 
-            *s_t2  = "%s (%d): (x) %lx %lx\n", 
+static char *s_t0  = "%s (%d)\n",
+            *s_t1  = "%s (%d): (x) %lx\n",
+            *s_t1c = "%s (%d): (c) %c\n",
+            *s_t1s = "%s (%d): (s) %s\n",
+            *s_t2  = "%s (%d): (x) %lx %lx\n",
             *s_t3  = "%s (%d): (x) %lx %lx %lx\n";
 
 #define T0()            fprintf(s_trace, s_t0,  __func__, __LINE__)
@@ -145,7 +145,7 @@ L f_div(L t, L *e) { I a; L n; T2(&t, e); a = 0; n = evarg(&t, e, &a); while (!n
 L f_int(L t, L *e) { I a; L n; T2(&t, e); a = 0; n = evarg(&t, e, &a); return trunc(n); }
 L f_lt(L t, L *e) { I a; L n; T2(&t, e); a = 0; n = evarg(&t, e, &a); return n - evarg(&t, e, &a) < 0 ? tru : nil; }
 L f_eq(L t, L *e) { I a; L x; T2(&t, e); a = 0; x = evarg(&t, e, &a); return equ(x, evarg(&t, e, &a)) ? tru : nil; }
-L f_atom(L t, L *e) { I a; L x; T2(&t, e); a = 0; x = evarg(&t, e, &a); return T(x) != CONS ? tru : nil; } 
+L f_atom(L t, L *e) { I a; L x; T2(&t, e); a = 0; x = evarg(&t, e, &a); return T(x) != CONS ? tru : nil; }
 L f_pair(L t, L *e) { I a; L x; T2(&t, e); a = 0; x = evarg(&t, e, &a); return T(x) == CONS ? tru : nil; }
 L f_not(L t, L *e) { I a; T2(&t, e); a = 0; return not(evarg(&t, e, &a)) ? tru : nil; }
 L f_or(L t, L *e) { I a; L x; T2(&t, e); a = 0; x = nil; while (!not(t) && not(x)) x = evarg(&t, e, &a); return x; }

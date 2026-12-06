@@ -40,7 +40,7 @@
 #define CTRL ((uint8_t *)0x00)
 #define BANK '>'
 #else
-#define N    1250              /* Use as much free memory as possible, typical for 48K computers */
+#define N    1100              /* Use as much free memory as possible, typical for 48K computers */
 #endif
 
 /* Define EXT */
@@ -55,7 +55,7 @@
 /* Redfine N if required */
 #ifndef __CX16__               /* CX16 can keep the same size heap/stack */
 #undef  N
-#define N    500               /* Tracing takes up a lot of memory so use a smaller N to allow room */
+#define N    350               /* Tracing takes up a lot of memory so use a smaller N to allow room */
 #endif
 
 #ifdef  __ATARI__

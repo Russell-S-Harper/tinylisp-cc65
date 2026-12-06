@@ -4,8 +4,8 @@
 # XCC=«path-to-cc65-repo»
 # FLT=«path-to-FLT-repo»
 
-XCC=~/Documents/development/cc65
-FLT=~/Documents/development/FLT
+XCC=~/Workspace/tools/cc65
+FLT=~/Workspace/projects/FLT
 
 xform() {
 	local x="$1"
@@ -120,7 +120,7 @@ c64() {
 cx16() {
 	# Set as required
 	# DST=«path-to-destination»
-	DST=~/Documents/development/x16emu_linux-x86_64-r49
+	DST=~/Workspace/tools/x16emu_linux-x86_64-r49
 
 	TGT=cx16
 	EXT=prg

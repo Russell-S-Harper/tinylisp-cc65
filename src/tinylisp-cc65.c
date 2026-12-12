@@ -31,7 +31,7 @@
 #define L    float
 #define T(x) (*(I*)&x >> 20)
 #define A    ((char *)cell)
-#define BUF  60                /* Buffer to accomodate maximum "L" in characters and a bit extra */
+#define BUF  60                /* Buffer to accommodate maximum "L" in characters and a bit extra */
 
 /* Define N */
 #ifdef  __CX16__
@@ -40,7 +40,7 @@
 #define CTRL ((uint8_t *)0x00)
 #define BANK '>'
 #else
-#define N    1100              /* Use as much free memory as possible, typical for 48K computers */
+#define N    1250              /* Use as much free memory as possible, typical for 48K computers */
 #endif
 
 /* Define EXT */

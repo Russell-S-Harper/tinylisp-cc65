@@ -341,7 +341,7 @@ void print(L x) {
     else if (t == PRIM) printf("<%s>", prim[ord(x)].s);
     else if (t == CONS) printlist(x);
     else if (t == CLOS) printf("{%" PRIX32 "}", ord(x));
-    else printf("%.3g", x);
+    else printf("%g", x);
 }
 void gc() { T0(); sp = ord(env); }
 int main() {

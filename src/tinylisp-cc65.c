@@ -55,7 +55,7 @@
 /* Redfine N if required */
 #ifndef __CX16__               /* CX16 can keep the same size heap/stack */
 #undef  N
-#define N    350               /* Tracing takes up a lot of memory so use a smaller N to allow room */
+#define N    450               /* Tracing takes up a lot of memory so use a smaller N to allow room */
 #endif
 
 #ifdef  __ATARI__
